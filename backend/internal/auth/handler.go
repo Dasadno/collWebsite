@@ -2,7 +2,9 @@ package auth
 
 import (
 	"database/sql"
+	"errors"
 	"net/http"
+	"strings"
 
 	"github.com/gin-gonic/gin"
 	"mesa/internal/models"
@@ -23,6 +25,7 @@ func (h *Handler) Register(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "невалидные данные"})
 		return
 	}
+	email := strings.ToLower(strings.TrimSpace(req.Email))
 	hash, err := HashPassword(req.Password)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "ошибка сервера"})
@@ -30,14 +33,18 @@ func (h *Handler) Register(c *gin.Context) {
 	}
 	res, err := h.db.Exec(
 		`INSERT INTO users (email, password_hash, name) VALUES (?, ?, ?)`,
-		req.Email, hash, req.Name,
+		email, hash, req.Name,
 	)
 	if err != nil {
-		c.JSON(http.StatusConflict, gin.H{"error": "пользователь с таким email уже существует"})
+		if strings.Contains(err.Error(), "UNIQUE") || strings.Contains(err.Error(), "constraint") {
+			c.JSON(http.StatusConflict, gin.H{"error": "пользователь с таким email уже существует"})
+			return
+		}
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "ошибка сервера"})
 		return
 	}
 	id, _ := res.LastInsertId()
-	h.issueToken(c, id, req.Email, req.Name)
+	h.issueToken(c, id, email, req.Name)
 }
 
 func (h *Handler) Login(c *gin.Context) {
@@ -46,12 +53,21 @@ func (h *Handler) Login(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "невалидные данные"})
 		return
 	}
+	email := strings.ToLower(strings.TrimSpace(req.Email))
 	var u models.User
 	err := h.db.QueryRow(
 		`SELECT id, email, password_hash, name FROM users WHERE email = ?`,
-		req.Email,
+		email,
 	).Scan(&u.ID, &u.Email, &u.PasswordHash, &u.Name)
-	if err != nil || !CheckPassword(u.PasswordHash, req.Password) {
+	if err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			c.JSON(http.StatusUnauthorized, gin.H{"error": "неверный email или пароль"})
+			return
+		}
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "ошибка сервера"})
+		return
+	}
+	if !CheckPassword(u.PasswordHash, req.Password) {
 		c.JSON(http.StatusUnauthorized, gin.H{"error": "неверный email или пароль"})
 		return
 	}
@@ -65,7 +81,11 @@ func (h *Handler) Me(c *gin.Context) {
 		`SELECT id, email, name, created_at FROM users WHERE id = ?`, id,
 	).Scan(&u.ID, &u.Email, &u.Name, &u.CreatedAt)
 	if err != nil {
-		c.JSON(http.StatusNotFound, gin.H{"error": "пользователь не найден"})
+		if errors.Is(err, sql.ErrNoRows) {
+			c.JSON(http.StatusNotFound, gin.H{"error": "пользователь не найден"})
+			return
+		}
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "ошибка сервера"})
 		return
 	}
 	c.JSON(http.StatusOK, u)

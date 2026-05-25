@@ -42,7 +42,7 @@ func TestRegisterAndLogin(t *testing.T) {
 	r, _ := setup(t)
 
 	w := doJSON(r, "POST", "/register", gin.H{
-		"email": "a@b.com", "password": "secret1", "name": "Анна",
+		"email": "a@b.com", "password": "secret12", "name": "Анна",
 	}, "")
 	if w.Code != http.StatusOK {
 		t.Fatalf("register: ожидался 200, получен %d (%s)", w.Code, w.Body)
@@ -55,7 +55,7 @@ func TestRegisterAndLogin(t *testing.T) {
 
 	// дубликат email -> 409
 	w = doJSON(r, "POST", "/register", gin.H{
-		"email": "a@b.com", "password": "secret1", "name": "Анна",
+		"email": "a@b.com", "password": "secret12", "name": "Анна",
 	}, "")
 	if w.Code != http.StatusConflict {
 		t.Fatalf("дубль email: ожидался 409, получен %d", w.Code)
@@ -68,13 +68,16 @@ func TestRegisterAndLogin(t *testing.T) {
 	}
 
 	// верный логин -> 200 + токен
-	w = doJSON(r, "POST", "/login", gin.H{"email": "a@b.com", "password": "secret1"}, "")
+	w = doJSON(r, "POST", "/login", gin.H{"email": "a@b.com", "password": "secret12"}, "")
 	if w.Code != http.StatusOK {
 		t.Fatalf("login: ожидался 200, получен %d", w.Code)
 	}
 	var login map[string]any
 	json.Unmarshal(w.Body.Bytes(), &login)
-	token := login["token"].(string)
+	token, ok := login["token"].(string)
+	if !ok || token == "" {
+		t.Fatal("login: пустой или отсутствующий токен")
+	}
 
 	// me с токеном -> 200
 	w = doJSON(r, "GET", "/me", nil, token)
@@ -86,5 +89,30 @@ func TestRegisterAndLogin(t *testing.T) {
 	w = doJSON(r, "GET", "/me", nil, "")
 	if w.Code != http.StatusUnauthorized {
 		t.Fatalf("me без токена: ожидался 401, получен %d", w.Code)
+	}
+}
+
+func TestRejectsTamperedToken(t *testing.T) {
+	r, _ := setup(t)
+
+	// Регистрируем пользователя
+	w := doJSON(r, "POST", "/register", gin.H{
+		"email": "tamper@b.com", "password": "secret12", "name": "Тест",
+	}, "")
+	if w.Code != http.StatusOK {
+		t.Fatalf("register: ожидался 200, получен %d (%s)", w.Code, w.Body)
+	}
+
+	// Токен, подписанный другим секретом
+	otherJWT := NewJWTManager("другой-секрет")
+	tamperedToken, err := otherJWT.Generate(1)
+	if err != nil {
+		t.Fatalf("не удалось сгенерировать чужой токен: %v", err)
+	}
+
+	// /me с чужим токеном -> 401
+	w = doJSON(r, "GET", "/me", nil, tamperedToken)
+	if w.Code != http.StatusUnauthorized {
+		t.Fatalf("подделанный токен: ожидался 401, получен %d (%s)", w.Code, w.Body)
 	}
 }
