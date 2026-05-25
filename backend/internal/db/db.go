@@ -13,9 +13,11 @@ func Open(path string) (*sql.DB, error) {
 		return nil, err
 	}
 	if err := conn.Ping(); err != nil {
+		conn.Close()
 		return nil, err
 	}
 	if err := migrate(conn); err != nil {
+		conn.Close()
 		return nil, err
 	}
 	return conn, nil
