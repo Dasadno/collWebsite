@@ -1975,7 +1975,7 @@ git commit -m "feat(frontend): страницы Landing/Login/Register + роу�
 - [ ] **Step 1: backend/Dockerfile (multi-stage, pure-Go SQLite — без cgo)**
 
 ```dockerfile
-FROM golang:1.23-alpine AS build
+FROM golang:1.25-alpine AS build
 WORKDIR /app
 COPY go.mod go.sum ./
 RUN go mod download
