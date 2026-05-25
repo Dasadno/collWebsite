@@ -1,0 +1,15 @@
+:80 {
+	root * /srv
+	encode gzip
+
+	# API на бэкенд
+	handle /api/* {
+		reverse_proxy backend:8080
+	}
+
+	# SPA-фоллбэк: все прочие пути → index.html
+	handle {
+		try_files {path} /index.html
+		file_server
+	}
+}
