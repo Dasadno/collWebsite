@@ -14,7 +14,6 @@ export default function Field({ label, error, ...props }) {
           background: "var(--bg)",
           color: "var(--fg)",
           fontSize: 15,
-          outline: "none",
         }}
       />
       {error && (
