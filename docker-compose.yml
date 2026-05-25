@@ -1,0 +1,21 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      JWT_SECRET: ${JWT_SECRET:-dev-insecure-secret-change-me}
+      DB_PATH: /app/data/mesa.db
+      PORT: "8080"
+    volumes:
+      - mesa-data:/app/data
+    restart: unless-stopped
+
+  web:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+volumes:
+  mesa-data:
