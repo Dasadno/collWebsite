@@ -11,9 +11,9 @@ Caddy + Docker (инфраструктура).
 ```bash
 cp .env.example .env   # при желании поменяйте JWT_SECRET
 docker compose up --build
+Сайт на порту 8080
 ```
 
-Сайт: http://localhost:8080
 
 ## Локальная разработка
 
