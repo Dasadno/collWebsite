@@ -43,7 +43,7 @@ export default function Register() {
           {serverError && <p style={{ color: "var(--accent)", fontSize: 14 }}>{serverError}</p>}
           <button type="submit" disabled={loading} className="btn btn-accent" style={{
             width: "100%", marginTop: 8, background: "var(--accent)", color: "var(--accent-fg)",
-            border: "none", padding: "13px 0", borderRadius: 10, fontWeight: 600, fontSize: 16,
+            border: "none", padding: "13px 0", borderRadius: "var(--radius-sm)", fontWeight: 600, fontSize: 16,
             opacity: loading ? 0.7 : 1,
           }}>
             {loading ? "Создаём…" : "Зарегистрироваться"}

@@ -65,7 +65,7 @@ export default function LeadForm() {
                 type="submit"
                 disabled={status === "sending"}
                 whileTap={{ scale: 0.98 }}
-                className="btn"
+                className="btn btn-accent"
                 style={{
                   width: "100%", marginTop: "var(--space-xs)", background: "var(--accent)",
                   color: "var(--accent-fg)", border: "none", padding: "13px 0",
