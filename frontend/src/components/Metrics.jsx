@@ -10,12 +10,12 @@ const stats = [
 export default function Metrics() {
   return (
     <section style={{ background: "var(--bg-elev)", borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)" }}>
-      <div className="container" style={{ padding: "56px 24px", display: "grid", gap: 24, gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", textAlign: "center" }}>
+      <div className="container" style={{ padding: "var(--space-2xl) var(--space-lg)", display: "grid", gap: "var(--space-lg)", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", textAlign: "center" }}>
         {stats.map((s, i) => (
           <Reveal key={s.label} delay={i * 0.07}>
             <div>
-              <div style={{ fontSize: 38, fontWeight: 700, color: "var(--accent)" }}>{s.value}</div>
-              <div style={{ color: "var(--fg-muted)", marginTop: 6 }}>{s.label}</div>
+              <div style={{ fontSize: 38, fontWeight: 700, color: "var(--accent)", fontFamily: "var(--font-display)", letterSpacing: "-0.02em" }}>{s.value}</div>
+              <div style={{ color: "var(--fg-muted)", marginTop: "var(--space-xs)" }}>{s.label}</div>
             </div>
           </Reveal>
         ))}

@@ -12,8 +12,9 @@ export default function AuthCard({ title, subtitle, children }) {
           maxWidth: 420,
           background: "var(--bg-elev)",
           border: "1px solid var(--border)",
-          borderRadius: "var(--radius)",
-          padding: 32,
+          borderRadius: "var(--radius-lg)",
+          padding: "var(--space-2xl)",
+          boxShadow: "var(--shadow-lg)",
         }}
       >
         <h1 style={{ margin: "0 0 6px", fontSize: 26 }}>{title}</h1>

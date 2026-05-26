@@ -31,11 +31,12 @@ export default function LeadForm() {
   }
 
   return (
-    <section id="lead" className="container" style={{ padding: "64px 24px 32px" }}>
+    <section id="lead" className="container" style={{ padding: "var(--space-3xl) var(--space-lg) var(--space-xl)" }}>
       <Reveal>
         <div style={{
           maxWidth: 560, margin: "0 auto", background: "var(--bg-elev)",
-          border: "1px solid var(--border)", borderRadius: "var(--radius)", padding: 32,
+          border: "1px solid var(--border)", borderRadius: "var(--radius-lg)", padding: "var(--space-xl)",
+          boxShadow: "var(--shadow-md)",
         }}>
           <h2 style={{ margin: "0 0 6px", fontSize: 30, textAlign: "center" }}>Оставить заявку</h2>
           <p style={{ margin: "0 0 24px", color: "var(--fg-muted)", textAlign: "center" }}>
@@ -64,10 +65,11 @@ export default function LeadForm() {
                 type="submit"
                 disabled={status === "sending"}
                 whileTap={{ scale: 0.98 }}
+                className="btn"
                 style={{
-                  width: "100%", marginTop: 8, background: "var(--accent)",
+                  width: "100%", marginTop: "var(--space-xs)", background: "var(--accent)",
                   color: "var(--accent-fg)", border: "none", padding: "13px 0",
-                  borderRadius: 10, fontWeight: 600, fontSize: 16,
+                  borderRadius: "var(--radius-sm)", fontWeight: 600, fontSize: 16,
                   opacity: status === "sending" ? 0.7 : 1,
                 }}
               >

@@ -4,12 +4,12 @@ export default function Footer() {
       <div
         className="container"
         style={{
-          padding: "32px 24px",
+          padding: "var(--space-xl) var(--space-lg)",
           color: "var(--fg-muted)",
           display: "flex",
           justifyContent: "space-between",
           flexWrap: "wrap",
-          gap: 12,
+          gap: "var(--space-sm)",
         }}
       >
         <span>© 2026 Mesa. Бронирование столов для ресторанов.</span>

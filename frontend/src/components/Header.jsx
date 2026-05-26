@@ -23,18 +23,19 @@ export default function Header() {
           height: 64,
         }}
       >
-        <Link to="/" style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 700 }}>
+        <Link to="/" style={{ display: "flex", alignItems: "center", gap: "var(--space-xs)", fontWeight: 700 }}>
           <UtensilsCrossed size={20} color="var(--accent)" /> Mesa
         </Link>
-        <nav style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <Link to="/login" style={{ color: "var(--fg-muted)" }}>Вход</Link>
+        <nav style={{ display: "flex", alignItems: "center", gap: "var(--space-md)" }}>
+          <Link to="/login" className="btn" style={{ color: "var(--fg-muted)" }}>Вход</Link>
           <Link
             to="/register"
+            className="btn btn-accent"
             style={{
               background: "var(--accent)",
               color: "var(--accent-fg)",
-              padding: "8px 16px",
-              borderRadius: 10,
+              padding: "8px var(--space-md)",
+              borderRadius: "var(--radius-sm)",
               fontWeight: 600,
             }}
           >

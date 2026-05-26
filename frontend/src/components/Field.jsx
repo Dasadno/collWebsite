@@ -9,11 +9,12 @@ export default function Field({ label, error, ...props }) {
         style={{
           width: "100%",
           padding: "11px 14px",
-          borderRadius: 10,
+          borderRadius: "var(--radius-sm)",
           border: `1px solid ${error ? "var(--accent)" : "var(--border)"}`,
           background: "var(--bg)",
           color: "var(--fg)",
           fontSize: 15,
+          transition: "border-color 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out)",
         }}
       />
       {error && (

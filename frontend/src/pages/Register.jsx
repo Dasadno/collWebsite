@@ -41,7 +41,7 @@ export default function Register() {
           <Field label="Email" type="email" value={form.email} onChange={upd("email")} error={errors.email} />
           <Field label="Пароль" type="password" value={form.password} onChange={upd("password")} error={errors.password} />
           {serverError && <p style={{ color: "var(--accent)", fontSize: 14 }}>{serverError}</p>}
-          <button type="submit" disabled={loading} style={{
+          <button type="submit" disabled={loading} className="btn btn-accent" style={{
             width: "100%", marginTop: 8, background: "var(--accent)", color: "var(--accent-fg)",
             border: "none", padding: "13px 0", borderRadius: 10, fontWeight: 600, fontSize: 16,
             opacity: loading ? 0.7 : 1,
