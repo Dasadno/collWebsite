@@ -5,3 +5,5 @@ dist/
 backend/data/
 .env
 .DS_Store
+CLAUDE.md
+**/CLAUDE.md
